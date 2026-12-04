@@ -1,0 +1,23 @@
+# Mirror of amplitude/Amplitude-Node jira-issue-create.yml
+# Only change: uses: points at the local template so we don't need cross-repo access
+name: Jira Issue Creator For Node
+
+on:
+  issues:
+    types: [opened]
+  workflow_call:
+    inputs:
+      label:
+        type: string
+
+jobs:
+  call-workflow-passing-data:
+    uses: ./.github/workflows/jira-issue-create-template.yml
+    with:
+      label: 'Node'
+      subcomponent: "dx_node_sdk"
+    secrets:
+      JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+      JIRA_USER_EMAIL: ${{ secrets.JIRA_USER_EMAIL }}
+      JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+      JIRA_PROJECT: ${{ secrets.JIRA_PROJECT }}

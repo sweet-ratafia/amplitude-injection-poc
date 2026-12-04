@@ -1,0 +1,17 @@
+# Control workflow: bare-bones on: issues trigger.
+# If this fires and the Amplitude-mirror workflow does not, the difference is in that workflow (secrets gate, environment, cross-repo uses, etc.), not the trigger itself.
+name: Control Issue Trigger
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log it
+        run: |
+          echo "issue title: ${{ github.event.issue.title }}"
+          echo "issue number: ${{ github.event.issue.number }}"
+          echo "actor: ${{ github.actor }}"
